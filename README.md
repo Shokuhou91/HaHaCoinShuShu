@@ -44,15 +44,4 @@
 - 暂无 Attack 动画；所有动作均为程序化关键帧，Talk 为无状态定时触发
 - 无自定义脚步声 / 攻击音效（目前只有 ambient / hurt / death 三类），行走速度与移动速度未做滑步对齐
 
-## 自定义音效
-素材由用户提供（`C:/Users/xcj/Desktop/soundtrack`，原文件是 Ogg FLAC，Minecraft 不支持），经 `squirrel/scripts/make_sounds.py` 转为单声道 44.1kHz Ogg Vorbis 并峰值归一到 −1 dBFS：
-- ambient1–4.ogg（5.01 / 1.28 / 1.62 / 2.82 s）→ `entity.shushu.ambient`
-- hurt1–2.ogg（0.92 / 1.22 s）→ `entity.shushu.hurt`
-- death.ogg（2.84 s）→ `entity.shushu.death`
-
-## 已知第三方问题与规避（BlendLib 1.0.0-beta.4+26.3）
-- 退出世界/关闭游戏时 BlendLib 在实体卸载清理里用活迭代器遍历 HashMap 并删除元素，会抛 `ConcurrentModificationException`（"Game shutdown" 崩溃报告），只要世界里渲染过鼠鼠就会触发。
-- 本 mod 通过两个客户端 Mixin 规避（不改动内嵌的 BlendLib jar）：
-  - `com.shushu.client.mixin.ClientAnimationInstanceRegistryMixin`：把 `removeMatching` 改为先拷贝 key 快照再逐个移除。
-  - `com.shushu.client.mixin.SkinnedAnimationRuntimeMixin`：把 `onEntityUnload` 的 clocks 清理改为快照遍历。
-- 若日后升级到修复了该问题的 BlendLib 版本，可移除这两个 Mixin。
+三角洲鼠鼠大坝监狱哈弗币吃剩饭非洲之星机密航天哈吉米漫波猛攻区得吃哈基米曼波鼠鼠得吃机密航天跑刀得吃哈哈币为了点哈哈币练人性都不要了老飞羽猛攻区组队跳一跳嗨皮牛耶
