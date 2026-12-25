@@ -1,4 +1,4 @@
-# 鼠鼠 (Shushu) — Minecraft 26.3 Fabric
+# 得吃哈哈币鼠鼠 — Minecraft 26.3 Fabric
 
 添加一只被动、可繁殖的松鼠生物「鼠鼠」，模型与动画来自绑骨的 GLB（BlendLib 渲染）。
 
